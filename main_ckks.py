@@ -106,18 +106,12 @@ def main():
                 result["model_parameters"]
             )
 
-            client_weight = (
-                result["number_of_samples"]
-                / total_samples
-            )
-
-            weighted_update = (
-                local_vector - global_vector
-            ) * client_weight
+            # Client encrypts an unweighted update; the server performs FedAvg.
+            local_update = local_vector - global_vector
 
             encrypted_update = (
                 ckks.encrypt_vector(
-                    weighted_update
+                    local_update
                 )
             )
 
@@ -132,8 +126,9 @@ def main():
         aggregation_start = time.time()
 
         encrypted_aggregate = (
-            ckks.aggregate_ciphertexts(
-                encrypted_client_updates
+            ckks.aggregate_weighted(
+                encrypted_client_updates,
+                [result["number_of_samples"] for result in client_results],
             )
         )
 
@@ -218,3 +213,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

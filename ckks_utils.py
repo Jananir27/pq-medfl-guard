@@ -3,13 +3,14 @@ import math
 
 import numpy as np
 from Pyfhel import Pyfhel
+from config import CKKS_POLY_MODULUS_DEGREE, CKKS_QI_SIZES, CKKS_SCALE_BITS
 
 
 class CKKSAggregator:
     def __init__(self):
         self.he = Pyfhel()
 
-        self.polynomial_degree = 2**14
+        self.polynomial_degree = CKKS_POLY_MODULUS_DEGREE
         self.number_of_slots = (
             self.polynomial_degree // 2
         )
@@ -17,8 +18,8 @@ class CKKSAggregator:
         self.he.contextGen(
             scheme="CKKS",
             n=self.polynomial_degree,
-            scale=2**30,
-            qi_sizes=[60, 40, 40, 60],
+            scale=2**CKKS_SCALE_BITS,
+            qi_sizes=CKKS_QI_SIZES,
         )
 
         self.he.keyGen()
@@ -103,6 +104,28 @@ class CKKSAggregator:
 
         return encrypted_aggregate
 
+    def aggregate_weighted(self, encrypted_client_updates, sample_counts):
+        """Perform weighted FedAvg on the server over ciphertexts."""
+        if not encrypted_client_updates:
+            raise ValueError("No encrypted client updates were accepted")
+        if len(encrypted_client_updates) != len(sample_counts):
+            raise ValueError("Updates and sample counts must have equal length")
+        total_samples = sum(sample_counts)
+        if total_samples <= 0:
+            raise ValueError("Total sample count must be positive")
+        encrypted_aggregate = []
+        for chunk_index in range(len(encrypted_client_updates[0])):
+            aggregated_chunk = None
+            for encrypted_update, count in zip(encrypted_client_updates, sample_counts):
+                weighted_chunk = encrypted_update[chunk_index] * (count / total_samples)
+                aggregated_chunk = weighted_chunk if aggregated_chunk is None else aggregated_chunk + weighted_chunk
+            encrypted_aggregate.append(aggregated_chunk)
+        return encrypted_aggregate
+
+    @staticmethod
+    def serialized_size(encrypted_chunks):
+        return sum(len(chunk.to_bytes()) for chunk in encrypted_chunks)
+
     def decrypt_vector(
         self,
         encrypted_chunks,
@@ -124,3 +147,4 @@ class CKKSAggregator:
         )
 
         return decrypted_vector[:original_length]
+
