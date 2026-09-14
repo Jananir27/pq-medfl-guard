@@ -1,0 +1,10 @@
+torch==2.6.0
+torchvision
+medmnist
+numpy
+pandas
+scikit-learn
+matplotlib
+Pyfhel==3.4.2
+dilithium-py
+
