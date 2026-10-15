@@ -1,0 +1,25 @@
+
+# Generated/local files
+__pycache__/
+*.pyc
+before_cuda_torch.txt
+pyfhel-source/
+
+# Python
+__pycache__/
+*.pyc
+
+# Large model checkpoints
+*.pt
+*.pth
+
+# Experiment logs
+*.log
+
+# Temporary files
+*.tmp
+
+# Backups and build artifacts
+backups/
+*.zip
+pyfhel_gcc8_wheels/
