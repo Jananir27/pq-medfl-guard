@@ -1,4 +1,3 @@
-
 import copy
 
 import torch
@@ -19,14 +18,32 @@ class QNNClient:
         self.local_epochs = local_epochs
 
     def train(self, global_model, device):
-        local_model = copy.deepcopy(
-            global_model
-        ).to(device)
+
+        # PennyLane lightning.qubit contains a C++ state-vector
+        # object that cannot be copied using copy.deepcopy().
+        #
+        # Models implementing clone_for_client() create a fresh
+        # quantum simulator and load the global model weights.
+        #
+        # Preserve the original behavior for other model types.
+        if hasattr(global_model, "clone_for_client"):
+            local_model = global_model.clone_for_client().to(device)
+        else:
+            local_model = copy.deepcopy(global_model).to(device)
 
         local_model.train()
 
+        # Train only parameters that are not frozen.
+        trainable_parameters = [
+            p for p in local_model.parameters()
+            if p.requires_grad
+        ]
+
+        if not trainable_parameters:
+            raise ValueError("No trainable parameters in client model")
+
         optimizer = torch.optim.Adam(
-            local_model.parameters(),
+            trainable_parameters,
             lr=self.learning_rate,
         )
 
@@ -37,6 +54,7 @@ class QNNClient:
 
         for _ in range(self.local_epochs):
             for images, labels in self.train_loader:
+
                 images = images.to(device)
                 labels = labels.view(-1).long().to(device)
 
@@ -52,6 +70,9 @@ class QNNClient:
 
                 total_loss += loss.item() * batch_size
                 total_processed_samples += batch_size
+
+        if total_processed_samples == 0:
+            raise ValueError("Client training loader is empty")
 
         average_loss = (
             total_loss / total_processed_samples
@@ -73,4 +94,3 @@ class QNNClient:
             "number_of_samples": number_of_samples,
             "loss": average_loss,
         }
-
