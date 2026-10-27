@@ -1,0 +1,11 @@
+round,case,expected_accept,accepted,test_pass,fedavg_calls,reason
+1,client_omission,False,False,True,0,"participant-set mismatch; missing=[5], unexpected=[]"
+1,client_duplication,False,False,True,0,duplicate client ID
+1,stale_round,False,False,True,0,client 1: invalid/stale round
+1,ciphertext_tampering,False,False,True,0,client 1: encrypted objects differ from authenticated bytes
+1,ciphertext_object_substitution,False,False,True,0,client 1: encrypted objects differ from authenticated bytes
+2,client_omission,False,False,True,0,"participant-set mismatch; missing=[5], unexpected=[]"
+2,client_duplication,False,False,True,0,duplicate client ID
+2,stale_round,False,False,True,0,client 1: invalid/stale round
+2,ciphertext_tampering,False,False,True,0,client 1: encrypted objects differ from authenticated bytes
+2,ciphertext_object_substitution,False,False,True,0,client 1: encrypted objects differ from authenticated bytes
