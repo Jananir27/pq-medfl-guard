@@ -14,7 +14,7 @@ import time
 import numpy as np
 import torch
 
-from ckks_utils import CKKSAggregator
+from src.security.ckks_utils import CKKSAggregator
 from client import FLClient
 from config import NUM_CLIENTS, RANDOM_SEED
 from src.data.dataset_highres import create_highres_data_loaders

@@ -1,7 +1,7 @@
 """Step 8B: validate current CKKS FedAvg numerical accuracy and overhead."""
 import time
 import numpy as np
-from ckks_utils import CKKSAggregator
+from src.security.ckks_utils import CKKSAggregator
 from config import CKKS_POLY_MODULUS_DEGREE, CKKS_SCALE_BITS, CKKS_QI_SIZES
 from submission import serialize_ciphertexts
 

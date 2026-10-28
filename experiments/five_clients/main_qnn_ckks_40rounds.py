@@ -19,7 +19,7 @@ from medmnist import INFO
 from torch.utils.data import DataLoader, Subset
 from torchvision import transforms
 
-from ckks_utils import CKKSAggregator
+from src.security.ckks_utils import CKKSAggregator
 from client_qnn import QNNClient
 from model_qnn import HybridQNN
 from model_utils import flatten_state_dict, restore_state_dict

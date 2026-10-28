@@ -17,7 +17,7 @@ import time
 
 import numpy as np
 
-from ckks_utils import CKKSAggregator
+from src.security.ckks_utils import CKKSAggregator
 
 
 NUM_CLIENTS = 5

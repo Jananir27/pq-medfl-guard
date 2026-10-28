@@ -4,7 +4,7 @@ import time
 import numpy as np
 import torch
 
-from ckks_utils import CKKSAggregator
+from src.security.ckks_utils import CKKSAggregator
 from client import FLClient
 from config import (
     DATA_PARTITION, DIRICHLET_ALPHA, MIN_CLIENTS_PER_ROUND,
