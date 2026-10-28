@@ -16,7 +16,7 @@ import json
 import numpy as np
 
 from ckks_utils import CKKSAggregator
-from mldsa_utils import MLDSAClient, verify_signature
+from src.security.mldsa_utils import MLDSAClient, verify_signature
 from submission import serialize_ciphertexts, calculate_ciphertext_hash
 
 

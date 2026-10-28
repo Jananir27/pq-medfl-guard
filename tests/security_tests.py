@@ -1,7 +1,7 @@
 """Fast ML-DSA protocol tests that do not require training or Pyfhel."""
 import copy
 
-from mldsa_utils import MLDSAClient
+from src.security.mldsa_utils import MLDSAClient
 from server import SecureAggregationServer
 from submission import create_submission
 

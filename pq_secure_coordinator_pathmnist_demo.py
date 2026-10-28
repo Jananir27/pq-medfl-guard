@@ -31,7 +31,7 @@ from client import FLClient
 from config import NUM_CLIENTS, RANDOM_SEED
 from src.data.dataset import create_data_loaders
 from src.utils.experiment_utils import set_random_seeds
-from mldsa_utils import MLDSAClient, verify_signature
+from src.security.mldsa_utils import MLDSAClient, verify_signature
 from src.cnn.model import MedicalCNN
 from model_utils import flatten_state_dict
 from submission import calculate_ciphertext_hash, create_signed_message, create_submission

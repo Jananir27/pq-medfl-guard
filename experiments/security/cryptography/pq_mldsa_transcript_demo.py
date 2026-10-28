@@ -13,7 +13,7 @@ It does NOT yet use actual CKKS ciphertext bytes; that is Step 5C.
 
 from dataclasses import replace
 
-from mldsa_utils import MLDSAClient, verify_signature
+from src.security.mldsa_utils import MLDSAClient, verify_signature
 from pq_verification.transcript import ClientSubmissionRecord
 
 

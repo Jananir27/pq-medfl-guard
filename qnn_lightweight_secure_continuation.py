@@ -15,7 +15,7 @@ import numpy as np
 import torch
 from torch.utils.data import DataLoader, Subset
 from Pyfhel import Pyfhel
-from mldsa_utils import MLDSAClient
+from src.security.mldsa_utils import MLDSAClient
 from submission import create_submission
 from compare_classical_qnn_multiseed import ClassicalCNN, datasets, seed_all
 from federated_qnn_teacher_guided import TeacherGuidedQNN
