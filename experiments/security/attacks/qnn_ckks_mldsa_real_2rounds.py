@@ -28,7 +28,7 @@ from Pyfhel import Pyfhel
 
 from client_qnn import QNNClient
 from model_qnn import HybridQNN
-from model_utils import flatten_state_dict, restore_state_dict
+from src.federated.model_utils import flatten_state_dict, restore_state_dict
 from config import CKKS_POLY_MODULUS_DEGREE, CKKS_QI_SIZES, CKKS_SCALE_BITS
 from qnn_ckks_mldsa_attack_test_fixed import (
     UntrustedCoordinator, TrustedVerifier, canonical_message, encrypt_vector,

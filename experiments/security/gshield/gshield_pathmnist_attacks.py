@@ -32,7 +32,7 @@ from config import NUM_CLIENTS, RANDOM_SEED
 from src.data.dataset import create_data_loaders
 from gshield_adaptive_detector import AdaptiveGShieldClientDetector
 from src.cnn.model import MedicalCNN
-from model_utils import flatten_state_dict
+from src.federated.model_utils import flatten_state_dict
 from server import weighted_fedavg
 
 

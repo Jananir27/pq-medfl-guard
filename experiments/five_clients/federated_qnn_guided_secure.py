@@ -27,7 +27,7 @@ from dilithium_py.ml_dsa import ML_DSA_65
 from compare_classical_qnn_multiseed import ClassicalCNN, datasets, seed_all
 from federated_qnn_teacher_guided import (TeacherGuidedQNN, teacher_cache,
     calibrate_adapter, evaluate)
-from model_utils import flatten_state_dict, restore_state_dict
+from src.federated.model_utils import flatten_state_dict, restore_state_dict
 from config import CKKS_POLY_MODULUS_DEGREE, CKKS_QI_SIZES, CKKS_SCALE_BITS
 from qnn_ckks_mldsa_attack_test_fixed import (UntrustedCoordinator,
     TrustedVerifier, canonical_message, encrypt_vector)

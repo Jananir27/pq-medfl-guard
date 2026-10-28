@@ -22,7 +22,7 @@ from torchvision import transforms
 from src.security.ckks_utils import CKKSAggregator
 from client_qnn import QNNClient
 from model_qnn import HybridQNN
-from model_utils import flatten_state_dict, restore_state_dict
+from src.federated.model_utils import flatten_state_dict, restore_state_dict
 from server import weighted_fedavg
 
 SEED = 42

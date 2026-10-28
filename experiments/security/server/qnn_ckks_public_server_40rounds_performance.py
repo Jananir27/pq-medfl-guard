@@ -25,7 +25,7 @@ from Pyfhel import Pyfhel, PyCtxt
 from dilithium_py.ml_dsa import ML_DSA_65
 from client_qnn import QNNClient
 from model_qnn import HybridQNN
-from model_utils import flatten_state_dict, restore_state_dict
+from src.federated.model_utils import flatten_state_dict, restore_state_dict
 from config import CKKS_POLY_MODULUS_DEGREE, CKKS_QI_SIZES, CKKS_SCALE_BITS
 
 SEED = 42

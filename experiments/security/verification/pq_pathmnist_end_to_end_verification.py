@@ -31,7 +31,7 @@ from src.data.dataset import create_data_loaders
 from src.utils.experiment_utils import set_random_seeds
 from src.security.mldsa_utils import MLDSAClient
 from src.cnn.model import MedicalCNN
-from model_utils import flatten_state_dict
+from src.federated.model_utils import flatten_state_dict
 from server import SecureAggregationServer
 from src.security.submission import create_submission
 

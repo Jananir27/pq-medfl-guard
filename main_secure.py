@@ -15,7 +15,7 @@ from src.utils.experiment_utils import save_history, select_clients, set_random_
 from src.utils.metrics import evaluate_model
 from src.security.mldsa_utils import MLDSAClient
 from src.cnn.model import MedicalCNN
-from model_utils import flatten_state_dict, restore_state_dict
+from src.federated.model_utils import flatten_state_dict, restore_state_dict
 from server import SecureAggregationServer, weighted_fedavg
 from src.security.submission import create_submission
 
