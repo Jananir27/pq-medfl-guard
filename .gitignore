@@ -23,3 +23,26 @@ __pycache__/
 backups/
 *.zip
 pyfhel_gcc8_wheels/
+
+# Jupyter temporary files
+.ipynb_checkpoints/
+Untitled*.ipynb
+
+# Local backups
+*.tgz
+bkup_csv_files/
+
+# Model checkpoints
+*.pt
+*.pth
+*.ckpt
+
+# Credentials
+.env
+.env.*
+*.pem
+*.key
+
+# Local copies used by existing HQNN scripts
+/qnn_lightweight_seed*_history.csv
+/qnn_lightweight_seed*_attacks.csv
