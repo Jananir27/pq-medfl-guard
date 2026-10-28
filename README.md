@@ -185,8 +185,8 @@ python main_secure.py
 Additional security demonstrations:
 
 ~bash
-python test_mldsa.py
-python security_tests.py
+PYTHONPATH="$PWD" python tests/test_mldsa.py
+PYTHONPATH="$PWD" python tests/security_tests.py
 python malicious_server_demo.py
 ~
 
