@@ -22,10 +22,11 @@ def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('--seeds',nargs='+',type=int,default=[42,43,44,45,46])
     ap.add_argument('--prefix',default='experiment4')
+    ap.add_argument('--input-dir',type=Path,default=Path('results/architecture'))
     args=ap.parse_args()
     by_model=defaultdict(dict)
     for seed in args.seeds:
-        path=Path(f'experiment3_seed{seed}_corrected_history.csv')
+        path=args.input_dir / f'experiment3_seed{seed}_corrected_history.csv'
         if not path.exists(): ap.error(f'Missing input: {path}')
         with path.open(newline='') as f:
             reader=csv.DictReader(f)
