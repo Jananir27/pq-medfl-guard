@@ -8,7 +8,7 @@ ordinary floating-point model parameters.
 
 import torch
 
-from model_highres import HighResMedicalCNN
+from src.cnn.model_highres import HighResMedicalCNN
 
 
 def main():

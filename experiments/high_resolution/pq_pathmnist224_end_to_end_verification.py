@@ -17,10 +17,10 @@ import torch
 from ckks_utils import CKKSAggregator
 from client import FLClient
 from config import NUM_CLIENTS, RANDOM_SEED
-from dataset_highres import create_highres_data_loaders
+from src.data.dataset_highres import create_highres_data_loaders
 from experiment_utils import set_random_seeds
 from mldsa_utils import MLDSAClient
-from model_highres import HighResMedicalCNN
+from src.cnn.model_highres import HighResMedicalCNN
 from model_utils import flatten_state_dict
 from server import SecureAggregationServer
 from submission import create_submission
