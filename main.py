@@ -11,9 +11,9 @@ import torch
 
 from client import FLClient
 from config import NUM_CLIENTS, NUM_ROUNDS, RANDOM_SEED
-from dataset import create_data_loaders
+from src.data.dataset import create_data_loaders
 from src.utils.metrics import evaluate_model
-from model import MedicalCNN
+from src.cnn.model import MedicalCNN
 from server import weighted_fedavg
 
 

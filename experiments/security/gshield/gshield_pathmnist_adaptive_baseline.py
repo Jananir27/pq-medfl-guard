@@ -19,9 +19,9 @@ import torch
 
 from client import FLClient
 from config import NUM_CLIENTS, RANDOM_SEED
-from dataset import create_data_loaders
+from src.data.dataset import create_data_loaders
 from gshield_adaptive_detector import AdaptiveGShieldClientDetector
-from model import MedicalCNN
+from src.cnn.model import MedicalCNN
 from model_utils import flatten_state_dict
 from server import weighted_fedavg
 

@@ -10,11 +10,11 @@ from config import (
     DATA_PARTITION, DIRICHLET_ALPHA, MIN_CLIENTS_PER_ROUND,
     NUM_CLIENTS, NUM_ROUNDS, PARTICIPATION_RATE, RANDOM_SEED,
 )
-from dataset import create_data_loaders
+from src.data.dataset import create_data_loaders
 from src.utils.experiment_utils import save_history, select_clients, set_random_seeds
 from src.utils.metrics import evaluate_model
 from mldsa_utils import MLDSAClient
-from model import MedicalCNN
+from src.cnn.model import MedicalCNN
 from model_utils import flatten_state_dict, restore_state_dict
 from server import SecureAggregationServer, weighted_fedavg
 from submission import create_submission
