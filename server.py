@@ -88,6 +88,18 @@ class SecureAggregationServer:
         if submission_key in self.accepted_submissions:
             return False, "Duplicate submission", 0.0
 
+        # Bind the ciphertext objects USED by aggregation to the exact bytes
+        # authenticated by ML-DSA. The previous check hashed only supplied
+        # serialized_chunks, so it missed a swapped encrypted_chunks object.
+        try:
+            live_serialized_chunks = [
+                chunk.to_bytes() for chunk in submission["encrypted_chunks"]
+            ]
+            if live_serialized_chunks != submission["serialized_chunks"]:
+                return False, "Ciphertext object/bytes mismatch", 0.0
+        except Exception:
+            return False, "Invalid encrypted ciphertext payload", 0.0
+
         recalculated_hash = (
             calculate_ciphertext_hash(
                 submission["serialized_chunks"]

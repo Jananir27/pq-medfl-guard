@@ -1,0 +1,4 @@
+Command exited with non-zero status 1
+real 155.17
+user 177.96
+sys 17.58

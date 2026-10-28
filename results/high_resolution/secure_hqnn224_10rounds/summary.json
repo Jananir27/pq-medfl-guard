@@ -1,0 +1,19 @@
+{
+  "rounds": 10,
+  "clients": 5,
+  "model": "ResidualHQNN-224",
+  "train_images": 1000,
+  "validation_images": 200,
+  "final_plain_accuracy": 0.415,
+  "final_secure_accuracy": 0.415,
+  "final_plain_macro_f1": 0.26589415478062145,
+  "final_secure_macro_f1": 0.26589415478062145,
+  "best_secure_macro_f1": 0.28764488741232924,
+  "max_ckks_error_all_rounds": 1.0410110343195278e-08,
+  "key_setup_seconds": 0.13307690806686878,
+  "total_client_training_seconds": 167.687395343557,
+  "total_cryptography_seconds": 7.9254046734422445,
+  "total_submission_bytes": 39492700,
+  "total_wall_seconds": 330.40286266617477,
+  "all_omission_checks_rejected": true
+}

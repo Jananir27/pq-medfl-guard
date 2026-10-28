@@ -1,0 +1,14 @@
+{
+  "architecture": "Frozen ResidualHQNN-224",
+  "model_parameters": 5628,
+  "real_training_images": 1000,
+  "clients": 5,
+  "local_epochs": 2,
+  "attack_cases": 20,
+  "passed_cases": 20,
+  "failed_cases": [],
+  "ckks_max_absolute_difference": 7.646140602612927e-09,
+  "client_training_seconds": 16.50967518799007,
+  "wall_seconds": 117.45627310499549,
+  "limitation": "Single-process key-owning verifier; this suite does not establish real-network security, privacy, or threshold CKKS."
+}
