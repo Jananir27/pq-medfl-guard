@@ -3,7 +3,7 @@ import copy
 
 from src.security.mldsa_utils import MLDSAClient
 from server import SecureAggregationServer
-from submission import create_submission
+from src.security.submission import create_submission
 
 
 class DemonstrationCiphertext:

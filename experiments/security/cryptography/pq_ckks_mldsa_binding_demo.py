@@ -17,7 +17,7 @@ import numpy as np
 
 from src.security.ckks_utils import CKKSAggregator
 from src.security.mldsa_utils import MLDSAClient, verify_signature
-from submission import serialize_ciphertexts, calculate_ciphertext_hash
+from src.security.submission import serialize_ciphertexts, calculate_ciphertext_hash
 
 
 ROUND_ID = 6

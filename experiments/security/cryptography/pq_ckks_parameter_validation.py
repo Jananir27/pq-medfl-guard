@@ -3,7 +3,7 @@ import time
 import numpy as np
 from src.security.ckks_utils import CKKSAggregator
 from config import CKKS_POLY_MODULUS_DEGREE, CKKS_SCALE_BITS, CKKS_QI_SIZES
-from submission import serialize_ciphertexts
+from src.security.submission import serialize_ciphertexts
 
 NUM_CLIENTS = 5
 VECTOR_LENGTH = 99081

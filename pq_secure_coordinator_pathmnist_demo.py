@@ -34,7 +34,7 @@ from src.utils.experiment_utils import set_random_seeds
 from src.security.mldsa_utils import MLDSAClient, verify_signature
 from src.cnn.model import MedicalCNN
 from model_utils import flatten_state_dict
-from submission import calculate_ciphertext_hash, create_signed_message, create_submission
+from src.security.submission import calculate_ciphertext_hash, create_signed_message, create_submission
 
 
 ROUND_ID = 1

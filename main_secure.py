@@ -17,7 +17,7 @@ from src.security.mldsa_utils import MLDSAClient
 from src.cnn.model import MedicalCNN
 from model_utils import flatten_state_dict, restore_state_dict
 from server import SecureAggregationServer, weighted_fedavg
-from submission import create_submission
+from src.security.submission import create_submission
 
 
 def main():

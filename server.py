@@ -2,7 +2,7 @@ from collections import OrderedDict
 
 import torch
 from src.security.mldsa_utils import verify_signature
-from submission import (
+from src.security.submission import (
     calculate_ciphertext_hash,
     create_signed_message,
 )
