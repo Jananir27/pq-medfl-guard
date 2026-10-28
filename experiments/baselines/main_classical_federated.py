@@ -14,7 +14,7 @@ from torch.utils.data import DataLoader, Subset
 from torchvision import transforms
 
 from client_qnn import QNNClient
-from model_classical_matched import MatchedClassicalCNN
+from src.cnn.model_classical_matched import MatchedClassicalCNN
 from server import weighted_fedavg
 
 # Experiment settings
