@@ -8,7 +8,7 @@ from ckks_utils import CKKSAggregator
 from client import FLClient
 from config import NUM_CLIENTS, NUM_ROUNDS, RANDOM_SEED
 from dataset import create_data_loaders
-from metrics import evaluate_model
+from src.utils.metrics import evaluate_model
 from model import MedicalCNN
 from model_utils import (
     flatten_state_dict,

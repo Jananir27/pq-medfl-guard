@@ -14,7 +14,7 @@ import torch
 from client import FLClient
 from config import NUM_CLIENTS, NUM_ROUNDS, RANDOM_SEED, DATA_PARTITION, DIRICHLET_ALPHA
 from src.data.dataset_highres import create_highres_data_loaders
-from metrics import evaluate_model
+from src.utils.metrics import evaluate_model
 from src.cnn.model_highres import HighResMedicalCNN
 from server import weighted_fedavg
 

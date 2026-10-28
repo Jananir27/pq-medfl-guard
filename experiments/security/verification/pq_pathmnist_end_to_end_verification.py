@@ -28,7 +28,7 @@ from ckks_utils import CKKSAggregator
 from client import FLClient
 from config import NUM_CLIENTS, RANDOM_SEED
 from dataset import create_data_loaders
-from experiment_utils import set_random_seeds
+from src.utils.experiment_utils import set_random_seeds
 from mldsa_utils import MLDSAClient
 from model import MedicalCNN
 from model_utils import flatten_state_dict
