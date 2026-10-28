@@ -1,0 +1,8 @@
+{
+  "seed": 42,
+  "clients": 5,
+  "rounds": 1,
+  "partition": "iid",
+  "dirichlet_alpha": 0.5,
+  "participation_rate": 1.0
+}
