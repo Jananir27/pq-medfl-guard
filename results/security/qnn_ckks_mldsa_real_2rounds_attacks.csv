@@ -1,0 +1,10 @@
+round,case,expected_accept,accepted,test_pass,max_absolute_deviation,verification_seconds
+1,honest,True,True,True,0.0,0.020632149651646614
+1,client_omission,False,False,True,0.011540852056748352,0.020469332113862038
+1,duplicate_inclusion,False,False,True,0.0024407523779869655,0.02179347164928913
+1,incorrect_equal_weights,False,False,True,0.005493482098914478,0.022011881694197655
+2,honest,True,True,True,0.0,0.020366251468658447
+2,client_omission,False,False,True,0.011923438957870468,0.02016669139266014
+2,duplicate_inclusion,False,False,True,0.002920040389009417,0.019317259080708027
+2,incorrect_equal_weights,False,False,True,0.005947082087605886,0.02005788404494524
+2,stale_aggregate,False,False,True,0.02495369970768281,0.019461561925709248

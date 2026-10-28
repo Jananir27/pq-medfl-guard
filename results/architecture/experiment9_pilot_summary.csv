@@ -1,0 +1,5 @@
+seed,method,stage,calibration_size,ridge,teacher_accuracy,student_accuracy,prediction_agreement,js_divergence,logit_mse
+42,random,initial,1000,1.0,0.715,0.075,0.065,0.3901334939318992,15.264702440021498
+42,random,calibrated,1000,1.0,0.715,0.265,0.295,0.2843834674440338,9.070759563641563
+42,weight_mapped,initial,1000,1.0,0.715,0.12,0.125,0.3794623548760515,15.127449553679568
+42,weight_mapped,calibrated,1000,1.0,0.715,0.15,0.195,0.3409115693561505,11.024746427710262

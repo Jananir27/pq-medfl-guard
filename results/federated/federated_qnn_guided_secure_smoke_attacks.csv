@@ -1,0 +1,6 @@
+round,case,expected_accept,accepted,test_pass,max_absolute_deviation
+1,tampered_signature,False,False,True,
+1,honest,True,True,True,0.0
+1,client_omission,False,False,True,0.013010427315416472
+1,duplicate_inclusion,False,False,True,0.001777601346401956
+1,incorrect_equal_weights,False,False,True,0.006561116720551645

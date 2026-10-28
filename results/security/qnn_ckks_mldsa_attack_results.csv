@@ -1,0 +1,6 @@
+case,expected_accept,accepted,test_pass,max_absolute_deviation,verification_seconds
+honest,True,True,True,0.0,0.023843920789659023
+client_omission,False,False,True,0.01721129186284636,0.022960389032959938
+duplicate_inclusion,False,False,True,0.004994832887769311,0.023030019365251064
+incorrect_equal_weights,False,False,True,0.008820783560812867,0.0229497030377388
+stale_aggregate,False,False,True,0.04806130141921823,0.02300187759101391

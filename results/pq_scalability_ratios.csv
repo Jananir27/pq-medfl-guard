@@ -1,0 +1,7 @@
+metric,ratio_224x224_over_28x28
+trainable_parameter_ratio,3.6958111082099294
+federated_vector_ratio,3.713715543287702
+ckks_chunk_ratio,3.25
+communication_ratio,3.247636045085409
+encryption_time_ratio,3.1218416507103357
+verification_recompute_ratio,3.357492683509526

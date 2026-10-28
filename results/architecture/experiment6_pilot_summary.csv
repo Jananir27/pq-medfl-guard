@@ -1,0 +1,5 @@
+seed,model,best_epoch,best_val_accuracy,best_val_loss,initial_val_accuracy,train_seconds,source_train_seconds,checkpoint
+42,random,30,0.69,1.0159521579742432,0.075,162.80885274056345,79.61607073061168,experiment6_pilot_seed42_random_best.pt
+42,bias_mapped,40,0.69,0.9139356851577759,0.08,160.63960689958185,79.61607073061168,experiment6_pilot_seed42_bias_mapped_best.pt
+42,weight_mapped,39,0.72,0.9338775110244751,0.12,158.87064447440207,79.61607073061168,experiment6_pilot_seed42_weight_mapped_best.pt
+42,weight_shuffled,26,0.7,0.9692081212997437,0.13,158.71308209188282,79.61607073061168,experiment6_pilot_seed42_weight_shuffled_best.pt

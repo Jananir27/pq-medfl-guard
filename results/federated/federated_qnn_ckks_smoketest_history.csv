@@ -1,0 +1,2 @@
+round,val_loss,val_accuracy,ckks_max_absolute_error,ckks_mean_absolute_error,encryption_seconds,aggregation_seconds,decryption_seconds,client_ciphertext_bytes,round_seconds
+1,2.180598497390747,17.0,4.770231631923139e-07,2.4106579432186536e-09,0.0666195610538125,0.011661565862596035,0.0038411347195506096,3932725,2.9458836633712053

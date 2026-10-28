@@ -1,0 +1,2 @@
+round,selected_clients,accepted_clients,accuracy,macro_f1,auroc,ckks_mean_absolute_error,ckks_max_absolute_error,encryption_seconds,aggregation_seconds,decryption_seconds,mldsa_signing_seconds,mldsa_verification_seconds,communication_bytes
+1,5,5,0.6036211699164346,0.45955956975110074,0.8947063297245652,7.981920084617816e-07,9.720922568401402e-06,0.2980882623232901,0.05818646773695946,0.016676910687237978,0.49296800466254354,0.11602499522268772,15747445

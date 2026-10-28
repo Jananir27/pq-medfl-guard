@@ -1,0 +1,5 @@
+seed,model,parameters,best_val_accuracy,best_val_loss,train_seconds,checkpoint,best_epoch
+43,classical_reference,4877,0.725,0.8489479064941406,81.67861492559314,experiment5_seed43_5k_classical_reference_best.pt,
+43,classical_matched,4597,0.745,0.7253794527053833,82.06220437586308,experiment5_seed43_5k_classical_matched_best.pt,40
+43,hybrid_random,4601,0.59,1.076133918762207,164.35780291166157,experiment5_seed43_5k_hybrid_random_best.pt,40
+43,hybrid_mapped_1p0,4601,0.72,0.9400666356086731,164.02402780763805,experiment5_seed43_5k_hybrid_mapped_1p0_best.pt,35

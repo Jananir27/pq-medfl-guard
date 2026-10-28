@@ -1,0 +1,5 @@
+seed,method,objective,initialization,representation_val_mse,teacher_accuracy,student_accuracy,prediction_agreement,js_divergence,logit_mse
+42,labels_only_random,labels_only,random,0.9910072684288025,0.715,0.275,0.3,0.26705753455390296,8.203539627212223
+42,teacher_guided_random,teacher_guided,random,0.4976201355457306,0.715,0.22,0.255,0.2840627769776489,8.441105746789406
+42,labels_only_weight_mapped,labels_only,weight_mapped,1.042781114578247,0.715,0.32,0.335,0.2228664998845735,7.64996354187168
+42,teacher_guided_weight_mapped,teacher_guided,weight_mapped,0.5170316696166992,0.715,0.315,0.32,0.21913356448715526,7.54502671890828

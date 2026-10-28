@@ -1,0 +1,3 @@
+round,method,plaintext_accuracy,ckks_accuracy,plaintext_loss,ckks_loss,max_abs_ckks_error,round_seconds
+0,random,28.5,28.5,2.426609935760498,2.426609935760498,0.0,0.0
+1,random,26.0,26.0,2.1852158641815187,2.1852158451080324,7.829593002544633e-09,7.336541274562478

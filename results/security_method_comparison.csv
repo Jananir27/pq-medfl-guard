@@ -1,0 +1,6 @@
+method,client_omission,client_duplication,wrong_weights,stale_model,ciphertext_tampering,guarantee
+GShield statistical detector,FAIL,FAIL,FAIL,FAIL,N/A,Statistical anomaly detection only
+Authenticated transcript checks,PASS,PASS,PASS,PASS,N/A,"Detects inconsistencies in declared client, round and weight metadata"
+ML-DSA + CKKS digest binding,PARTIAL,PARTIAL,PARTIAL,PARTIAL,PASS,Authenticates signed metadata and binds each submission to its CKKS ciphertext
+Independent CKKS recomputation,PASS,PASS,PASS,PASS,N/A,Verifies returned aggregate against independently recomputed authenticated encrypted inputs
+Full proposed pipeline,PASS,PASS,PASS,PASS,PASS,ML-DSA authentication + ciphertext binding + transcript validation + independent CKKS verification

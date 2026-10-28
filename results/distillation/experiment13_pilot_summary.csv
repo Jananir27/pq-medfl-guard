@@ -1,0 +1,7 @@
+seed,method,objective,initialization,representation_val_mse,teacher_accuracy,student_accuracy,prediction_agreement,js_divergence,logit_mse,trained_head_accuracy,trained_head_agreement,trained_head_js
+42,labels_only_random,labels_only,random,0.9910072684288025,0.715,0.275,0.3,0.2670575136528953,8.2035396489001,0.535,0.665,0.17655256527138033
+42,representation_guided_random,representation_guided,random,0.4976200461387634,0.715,0.22,0.255,0.2840627629802185,8.44110539026224,0.45,0.585,0.19866888373809238
+42,prediction_guided_random,prediction_guided,random,1.1246216297149658,0.715,0.315,0.33,0.24924703237511217,7.893182767844131,0.555,0.655,0.1577809855303114
+42,labels_only_weight_mapped,labels_only,weight_mapped,1.042781114578247,0.715,0.32,0.335,0.22286649153340668,7.6499637562116245,0.63,0.695,0.14375639539063442
+42,representation_guided_weight_mapped,representation_guided,weight_mapped,0.5170316696166992,0.715,0.315,0.32,0.21913356511452287,7.545026852166324,0.6,0.68,0.15188263342150862
+42,prediction_guided_weight_mapped,prediction_guided,weight_mapped,1.0567755699157715,0.715,0.275,0.285,0.22709656768706857,7.4719307730504365,0.605,0.65,0.1324252659828268

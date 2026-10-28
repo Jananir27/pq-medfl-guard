@@ -1,0 +1,10 @@
+class_id,class_name,support,correct,recall_percent,predicted_count
+0,adipose,1041,957,91.9308,1098
+1,background,1057,946,89.4986,992
+2,debris,1152,567,49.2188,1097
+3,lymphocytes,1156,1087,94.0311,1179
+4,mucus,890,489,54.9438,695
+5,smooth muscle,1354,1054,77.8434,1804
+6,normal colon mucosa,877,514,58.6089,914
+7,cancer-associated stroma,1045,503,48.134,914
+8,colorectal adenocarcinoma epithelium,1432,1023,71.4385,1311

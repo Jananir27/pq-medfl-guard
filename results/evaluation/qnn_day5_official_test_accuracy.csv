@@ -1,0 +1,11 @@
+method,seed,test_samples,accuracy_percent,checkpoint
+classical_teacher,fixed,7180,66.12813370473538,experiment6_5k_seed42_source_final.pt
+original_plaintext,42,7180,55.891364902506965,qnn_paired_10rounds_seed42_plaintext.pt
+original_plaintext,123,7180,56.19777158774373,qnn_paired_10rounds_seed123_plaintext.pt
+original_plaintext,2026,7180,56.058495821727014,qnn_paired_10rounds_seed2026_plaintext.pt
+distilled,42,7180,58.56545961002786,qnn_distill_week4_seed42_fedavg.pt
+distilled,123,7180,58.85793871866295,qnn_distill_week4_seed123_fedavg.pt
+distilled,2026,7180,58.5933147632312,qnn_distill_week4_seed2026_fedavg.pt
+supervised_warmup,42,7180,58.24512534818942,qnn_supervised_warmup_week4_seed42_final.pt
+supervised_warmup,123,7180,58.259052924791085,qnn_supervised_warmup_week4_seed123_final.pt
+supervised_warmup,2026,7180,58.48189415041782,qnn_supervised_warmup_week4_seed2026_final.pt
