@@ -1,0 +1,10 @@
+{
+  "architecture": "HQNN224NativePooled",
+  "checkpoint_selection": "best_validation_loss",
+  "seed_count": 5,
+  "test_images_per_seed": 7180,
+  "test_macro_f1_mean": 0.4875500644107051,
+  "test_macro_f1_std": 0.04685167107334161,
+  "test_accuracy_mean": 0.5578830083565459,
+  "test_accuracy_std": 0.05652877189786443
+}

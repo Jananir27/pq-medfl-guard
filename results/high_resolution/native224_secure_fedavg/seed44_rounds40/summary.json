@@ -1,0 +1,19 @@
+{
+  "rounds": 40,
+  "clients": 5,
+  "model": "HQNN224NativePooled",
+  "train_images": 1000,
+  "validation_images": 200,
+  "final_plain_accuracy": 0.545,
+  "final_secure_accuracy": 0.545,
+  "final_plain_macro_f1": 0.4473394105604961,
+  "final_secure_macro_f1": 0.4473394105604961,
+  "best_secure_macro_f1": 0.4518210902763386,
+  "max_ckks_error_all_rounds": 9.973156365342867e-09,
+  "key_setup_seconds": 0.1873361300677061,
+  "total_client_training_seconds": 876.4471828043461,
+  "total_cryptography_seconds": 32.51452614553273,
+  "total_submission_bytes": 157970800,
+  "total_wall_seconds": 1187.6602803189307,
+  "all_omission_checks_rejected": true
+}

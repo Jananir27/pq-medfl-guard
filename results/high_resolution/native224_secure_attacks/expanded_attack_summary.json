@@ -1,0 +1,14 @@
+{
+  "architecture": "HQNN224NativePooled",
+  "model_parameters": 4601,
+  "real_training_images": 1000,
+  "clients": 5,
+  "local_epochs": 2,
+  "attack_cases": 20,
+  "passed_cases": 20,
+  "failed_cases": [],
+  "ckks_max_absolute_difference": 5.373344290349191e-09,
+  "client_training_seconds": 21.596161926165223,
+  "wall_seconds": 122.84746821410954,
+  "limitation": "Single-process key-owning verifier; this suite does not establish real-network security, privacy, or threshold CKKS."
+}

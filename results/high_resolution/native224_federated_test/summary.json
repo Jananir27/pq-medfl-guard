@@ -1,0 +1,23 @@
+{
+  "architecture": "HQNN224NativePooled",
+  "test_split": "official PathMNIST",
+  "resolution": 224,
+  "test_images_per_checkpoint": 7180,
+  "selection_rule": "best_validation_macro_f1",
+  "round_budget": 40,
+  "seed_count": 5,
+  "methods": {
+    "plaintext": {
+      "mean_test_macro_f1": 0.4526876115647774,
+      "std_test_macro_f1": 0.08304614101254792,
+      "mean_test_accuracy": 0.5734261838440112,
+      "std_test_accuracy": 0.09083345075779672
+    },
+    "secure": {
+      "mean_test_macro_f1": 0.46618238522010047,
+      "std_test_macro_f1": 0.08513879697450456,
+      "mean_test_accuracy": 0.5867130919220056,
+      "std_test_accuracy": 0.09853219568410913
+    }
+  }
+}

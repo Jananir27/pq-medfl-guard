@@ -1,0 +1,21 @@
+category,attack,expected_accept,observed_accept,test_pass,reason,seconds,max_abs_deviation
+submission,honest_client_1,True,True,True,Submission accepted,0.020489,
+submission,honest_client_2,True,True,True,Submission accepted,0.020362,
+submission,honest_client_3,True,True,True,Submission accepted,0.020901,
+submission,honest_client_4,True,True,True,Submission accepted,0.020435,
+submission,honest_client_5,True,True,True,Submission accepted,0.020141,
+submission,duplicate_replay,False,False,True,Duplicate submission,3e-06,
+submission,wrong_round,False,False,True,Invalid round,1e-06,
+submission,stale_model_version,False,False,True,Invalid model version,1e-06,
+submission,altered_sample_count,False,False,True,Metadata modified,0.002173,
+submission,unknown_client,False,False,True,Unknown client,1e-06,
+submission,client_impersonation,False,False,True,Metadata modified,0.002154,
+submission,modified_signature,False,False,True,Invalid ML-DSA signature,0.020234,
+submission,other_client_signing_key,False,False,True,Invalid ML-DSA signature,0.022401,
+submission,modified_serialized_ciphertext,False,False,True,Ciphertext object/bytes mismatch,0.000473,
+submission,changed_live_ciphertext_object,False,False,True,Ciphertext object/bytes mismatch,0.000261,
+aggregation,honest,True,True,True,independent CKKS recomputation,0.008931,0.0
+aggregation,client_omission,False,False,True,independent CKKS recomputation,0.008882,0.025647527706814718
+aggregation,client_duplication,False,False,True,independent CKKS recomputation,0.0089,0.011366037106798912
+aggregation,incorrect_weights,False,False,True,independent CKKS recomputation,0.00885,0.025573583490062973
+aggregation,stale_zero_aggregate,False,False,True,independent CKKS recomputation,0.008907,0.0762598868482364

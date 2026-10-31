@@ -1,0 +1,14 @@
+{
+  "seed": 44,
+  "architecture": "HQNN224NativePooled",
+  "train_images": 1000,
+  "validation_images": 200,
+  "max_epochs": 1000000,
+  "patience": 100,
+  "epochs_completed": 171,
+  "best_validation_loss": 1.0320492529869079,
+  "best_validation_loss_epoch": 71,
+  "best_validation_macro_f1": 0.5886249188687782,
+  "best_validation_macro_f1_epoch": 64,
+  "total_wall_seconds": 2379.1577347721905
+}

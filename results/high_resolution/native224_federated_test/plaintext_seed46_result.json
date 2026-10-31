@@ -1,0 +1,10 @@
+{
+  "method": "plaintext",
+  "seed": 46,
+  "checkpoint_round": 37,
+  "validation_macro_f1": 0.5419929436981086,
+  "test_images": 7180,
+  "test_loss": 0.9109583941010712,
+  "test_accuracy": 0.683983286908078,
+  "test_macro_f1": 0.5516092965514477
+}

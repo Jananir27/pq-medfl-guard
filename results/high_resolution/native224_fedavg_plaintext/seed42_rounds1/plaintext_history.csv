@@ -1,0 +1,2 @@
+round,val_accuracy,val_macro_f1,client_training_seconds,aggregation_seconds,validation_seconds,round_seconds,cumulative_seconds
+1,0.16,0.06024944227342826,20.931123558431864,0.0009641591459512711,1.40702498331666,22.35104176402092,149.8555362559855

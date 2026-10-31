@@ -1,0 +1,10 @@
+{
+  "method": "secure",
+  "seed": 44,
+  "checkpoint_round": 39,
+  "validation_macro_f1": 0.4518210902763386,
+  "test_images": 7180,
+  "test_loss": 1.24077561300113,
+  "test_accuracy": 0.5733983286908078,
+  "test_macro_f1": 0.43710873665082667
+}
