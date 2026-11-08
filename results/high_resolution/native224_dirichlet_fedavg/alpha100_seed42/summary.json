@@ -1,0 +1,32 @@
+{
+  "architecture": "HQNN224NativePooled",
+  "seed": 42,
+  "alpha": 100.0,
+  "client_count": 5,
+  "client_sizes": [
+    195,
+    186,
+    231,
+    199,
+    189
+  ],
+  "training_images": 1000,
+  "validation_images": 200,
+  "image_size": [
+    224,
+    224
+  ],
+  "max_rounds": 300,
+  "completed_rounds": 114,
+  "stopped_early": true,
+  "patience": 40,
+  "min_rounds": 50,
+  "min_delta": 0.001,
+  "local_epochs": 2,
+  "best_val_macro_f1": 0.5496038827299712,
+  "best_round": 74,
+  "wall_seconds": 2653.9121865276247,
+  "checkpoint_selection": "best_validation_macro_f1",
+  "partition_rejection_attempts": 1,
+  "notes": "Standard unbalanced label-wise Dirichlet; size-weighted FedAvg; fixed partition per alpha across model seeds; validation-based round stopping."
+}
