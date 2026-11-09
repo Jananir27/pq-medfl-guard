@@ -1,0 +1,72 @@
+{
+  "source": "results/high_resolution/native224_dirichlet_fedavg/alpha10_seed44/partition.json",
+  "seed": 44,
+  "alpha": 10.0,
+  "partition_seed": 4042,
+  "partition_attempts": 1,
+  "client_sizes": [
+    202,
+    176,
+    210,
+    234,
+    178
+  ],
+  "class_counts": [
+    [
+      21,
+      18,
+      12,
+      28,
+      13,
+      45,
+      10,
+      18,
+      37
+    ],
+    [
+      18,
+      19,
+      16,
+      21,
+      10,
+      24,
+      18,
+      28,
+      22
+    ],
+    [
+      13,
+      28,
+      18,
+      20,
+      15,
+      20,
+      29,
+      28,
+      39
+    ],
+    [
+      26,
+      28,
+      31,
+      26,
+      19,
+      21,
+      29,
+      26,
+      28
+    ],
+    [
+      16,
+      14,
+      13,
+      22,
+      20,
+      31,
+      14,
+      20,
+      28
+    ]
+  ],
+  "partition_reused_exactly": true
+}

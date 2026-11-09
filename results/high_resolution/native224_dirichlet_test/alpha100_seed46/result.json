@@ -1,0 +1,22 @@
+{
+  "alpha": 100.0,
+  "seed": 46,
+  "test_samples": 7180,
+  "test_accuracy": 0.5476323119777159,
+  "test_macro_f1": 0.5019461013805001,
+  "test_loss": 1.2907174360785312,
+  "test_wall_seconds": 59.764030458405614,
+  "best_val_macro_f1": 0.5968574635241303,
+  "generalization_gap_f1": 0.09491136214363016,
+  "best_round": 106,
+  "training_completed_rounds": 146,
+  "stopped_early": true,
+  "checkpoint": "checkpoints/high_resolution/native224_dirichlet_fedavg/alpha100_seed46/best_val_macro_f1.pt",
+  "selection": "best validation macro-F1; official test never used for selection",
+  "test_split": "official PathMNIST test",
+  "test_image_size": [
+    224,
+    224
+  ],
+  "architecture": "HQNN224NativePooled"
+}

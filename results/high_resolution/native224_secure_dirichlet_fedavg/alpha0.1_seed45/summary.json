@@ -1,0 +1,40 @@
+{
+  "architecture": "HQNN224NativePooled",
+  "seed": 45,
+  "alpha": 0.1,
+  "client_count": 5,
+  "client_sizes": [
+    225,
+    363,
+    86,
+    93,
+    233
+  ],
+  "training_images": 1000,
+  "validation_images": 200,
+  "image_size": [
+    224,
+    224
+  ],
+  "max_rounds": 300,
+  "completed_rounds": 108,
+  "stopped_early": true,
+  "patience": 40,
+  "min_rounds": 50,
+  "min_delta": 0.001,
+  "local_epochs": 2,
+  "best_val_macro_f1": 0.4336806906312532,
+  "best_round": 68,
+  "checkpoint_selection": "best_validation_macro_f1",
+  "security": "CKKS + ML-DSA; in-process keyless coordinator + trusted verifier",
+  "key_setup_seconds": 0.14927330799400806,
+  "max_ckks_error_all_rounds": 1.260503875409602e-08,
+  "total_cryptography_seconds": 80.03359342738986,
+  "total_client_training_seconds": 2654.0030284635723,
+  "total_submission_bytes": 426521160,
+  "all_omission_checks_rejected": true,
+  "prediction_disagreements_total": 0,
+  "wall_seconds": 3188.9970756955445,
+  "partition_reused_exactly": true,
+  "limitations": "In-process emulation, single trusted CKKS key-owning verifier; not network-isolated or threshold-secure. Independent test evaluation must be performed separately."
+}
