@@ -1,242 +1,191 @@
 # PQ-MedFL-Guard
-## Secure Federated Learning with Hybrid Quantum Neural Networks for Medical Image Classification
 
-A research framework investigating **Hybrid Quantum Neural Networks (HQNNs)** for medical image classification under federated learning, with **CKKS encrypted aggregation**, **ML-DSA authenticated submissions**, and a lightweight trusted coordinator.
+## Secure Federated Hybrid Quantum Neural Networks for Medical Image Classification
 
-The project explores model performance, federated optimization, teacher-guided training, cryptographic execution overhead, and adversarial submission rejection.
+**DAT620 – Project in Computer Science | University of Stavanger**  
+**Author:** Janani Raghu  
+**Supervisor:** Prof. Ferhat Özgür Çatak
 
-> Research prototype. This project does not establish quantum computational advantage, post-quantum security for CKKS, or protection against an arbitrarily malicious aggregation server.
+This repository contains the experimental development of a hybrid quantum neural network (HQNN) for medical image classification, including earlier exploratory experiments and the final native-resolution HQNN-224 Dirichlet non-IID study. Earlier scripts and results are retained as research history; they are not required to reproduce the final comparison.
 
-## 1. Research Objectives
+The final study compares plaintext sample-weighted FedAvg against CKKS encrypted aggregation with ML-DSA-65 authentication and trusted aggregate verification. The coordinator and verifier are logical roles within one process. The prototype does not establish quantum advantage, independently deployed key isolation, or production-ready security.
 
-1. Compare a classical CNN with single-client and five-client HQNN configurations.
-2. Investigate initialization, knowledge distillation, and supervised warmup.
-3. Evaluate federated HQNN performance across multiple random seeds.
-4. Integrate encrypted aggregation and authenticated client submissions.
-5. Measure cryptographic overhead and test rejection of invalid or malicious submissions.
+## 1. Final experiment configuration
 
-## 2. Dataset and Experimental Setup
+| Setting | Value |
+|---|---|
+| Dataset | MedMNIST PathMNIST, native 224 × 224 RGB images |
+| Model | HQNN224NativePooled, 4,601 trainable parameters |
+| Quantum circuit | 4 qubits, 2 strongly entangling layers |
+| Quantum backend | PennyLane `lightning.qubit` (CPU) |
+| Classes / clients | 9 / 5 |
+| Training / validation / independent test | 1,000 / 200 / 7,180 images |
+| Dirichlet alpha | 0.1, 0.5, 1, 10, 100 |
+| Model seeds | 42, 43, 44, 45, 46 |
+| Experiment matrix | 25 plaintext + 25 secure runs |
+| Local training | 2 epochs, batch size 8, Adam, learning rate 0.003 |
+| Early stopping | Maximum 300 rounds, minimum 50, patience 40, minimum improvement 0.001 |
+| Checkpoint selection | Highest observed validation macro-F1 |
+| Secure aggregation | CKKS: n = 16384, scale = 2^40, modulus bits [60, 40, 40, 60] |
+| Authentication | ML-DSA-65 |
 
-- Dataset: PathMNIST (MedMNIST)
-- Image resolution in the reported experiments: 28 x 28
-- Classification task: 9 classes
-- Federated configuration: 5 clients
-- Repeated experimental seeds: 42, 123, 2026
-- Full official validation split: 10,004 images
-- Official test split: 7,180 images
+The secure runs reuse the corresponding saved plaintext client partitions. The independent official test set is used only after validation-based checkpoint selection. The earlier experiments are not part of the final 50-run matrix.
 
-Different experiments use different training budgets, initialization procedures, and evaluation subsets. Results from different protocols must not be interpreted as controlled comparisons unless those settings are matched.
+## 2. Main analysis notebook (start here)
 
-## 3. Model Performance
+`notebooks/HQNN224_Final_Scientific_Comparison_Clear_Vector_PDF.ipynb`
 
-### Teacher Guidance and HQNN Development
+This is the designated final analysis notebook for the HQNN-224 scientific comparison. The saved training histories and independent-test metrics are the inputs for the final analysis. The associated generated CSV, LaTeX, PDF and PNG artifacts are stored in:
 
-| Configuration | Approx. full-validation accuracy |
-|---|---:|
-| Original HQNN reference | 48.84% |
-| Distillation experiment after 10 FedAvg rounds | 52.96% |
-| Supervised-warmup HQNN after 10 FedAvg rounds | 55.99% |
+`results/high_resolution/final_hqnn_comparison/`
 
-The teacher-guided experiments improved HQNN performance, but classical models remained stronger in the evaluated configurations.
+### Required saved inputs
 
-The separate pretrained CNN teacher achieved approximately 71.37% full-validation accuracy. Classical direct and transform control models were evaluated separately and must not be confused with that teacher model.
+| Directory | Contents / purpose |
+|---|---|
+| `results/high_resolution/native224_dirichlet_fedavg/` | Plaintext training histories, summaries and saved partitions |
+| `results/high_resolution/native224_secure_dirichlet_fedavg/` | Secure training histories, summaries and aggregation/security measurements |
+| `results/high_resolution/native224_dirichlet_test/` | Plaintext independent-test outputs |
+| `results/high_resolution/native224_secure_dirichlet_test/` | Secure independent-test outputs |
 
-Relevant results:
+Retain the original `history.csv`, `summary.json`, `partition.json` (where present), and independent-test result files for every run. In particular, retain the updated secure `alpha10_seed45` history and summary corresponding to the final report (89 rounds, rather than the earlier 117-round run).
 
-- `results/teacher_guidance/qnn_full_validation_results.csv`
-- `results/teacher_guidance/qnn_distill_week4_history.csv`
-- `results/teacher_guidance/qnn_distill_week4_summary.csv`
-- `results/teacher_guidance/qnn_supervised_warmup_week4_history.csv`
-- `results/baselines/qnn_classical_controls_history.csv`
+To inspect the saved metrics and figures, no training is necessary. To regenerate the notebook analysis, use the project environment and the four saved result directories above. Check the notebook's project-root configuration before executing its cells. A circuit-generation cell may also need the model implementation and PennyLane. Existing trained checkpoints are needed for independent-test reevaluation, not for reading saved result files.
 
-### Single-Client vs Five-Client HQNN
+## 3. Source files required for the final study
 
-At round 10 of the local-two-epoch experiment, the mean accuracy across seeds 42, 123, and 2026 was:
+All paths are relative to the repository root. This is a guide to the final workflow, not a list of files to delete.
 
-| Configuration | Mean round-10 validation accuracy |
-|---|---:|
-| Single-client, mapped initialization | 61.0% |
-| Five-client, random initialization | 51.5% |
-| Five-client, mapped initialization | 52.5% |
+| File | Purpose |
+|---|---|
+| `config.py` | Shared configuration and CKKS parameters |
+| `model_qnn.py` | Base hybrid CNN/quantum architecture |
+| `experiments/high_resolution/hqnn224_native_pooled.py` | Native 224 × 224 HQNN with adaptive feature pooling |
+| `experiments/high_resolution/hqnn224_noniid_fedavg_earlystop.py` | Plaintext Dirichlet FedAvg training and validation-based early stopping |
+| `experiments/high_resolution/hqnn224_secure_dirichlet_earlystop.py` | Secure Dirichlet training, encrypted aggregation, verification and fidelity measurements |
+| `experiments/high_resolution/pq_pathmnist224_end_to_end_verification.py` | Shared security/verification helpers imported by secure training |
+| `experiments/high_resolution/eval_native224_dirichlet_test.py` | Independent plaintext checkpoint evaluation |
+| `experiments/high_resolution/eval_native224_secure_dirichlet_test.py` | Independent secure checkpoint evaluation |
+| `server.py`, `client.py` | Shared FL and server-side security implementation |
+| `src/security/ckks_utils.py` | CKKS context, encryption, aggregation and decryption |
+| `src/security/mldsa_utils.py` | ML-DSA signing and verification |
+| `src/security/submission.py` | Authenticated submission construction and checks |
+| `src/federated/model_utils.py` | Model state flattening and shared aggregation utilities |
+| `src/data/dataset_highres.py`, `src/cnn/model_highres.py`, `src/utils/experiment_utils.py` | Transitive dependencies of the shared verification helper |
+| `tools/run_all_dirichlet.sh` | Plaintext 25-run batch launcher (uses `$HOME/medical_fl`) |
+| `tools/run_secure_dirichlet_batch.py` | Secure 25-run batch launcher |
+| `requirements.txt` | Base package dependencies |
 
-These round-history results use the experiment's configured validation subset, not the full official validation split.
+Keep the package structure and shared `src/` modules intact. Other scripts in `experiments/`, `tools/`, and the repository root document earlier investigations and remain available for reference.
 
-Separately, the five-client mapped models achieved approximately 48.84% mean full-validation accuracy and 56.05% mean official-test accuracy across the same three seeds.
+## 4. Environment setup
 
-Relevant results:
+The final study was developed on the UiS Gorina computing environment. Activate the existing environment if available:
 
-- `results/federated/single_vs_five/`
-- `results/federated/earlier_comparison/`
-- `results/single_client/`
-- `results/baselines/`
+```bash
+cd ~/medical_fl
+conda activate pyfhel_build
+export PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}"
+```
 
-## 4. Security Architecture
+The software environment inspected on 15 December 2026 included Python 3.10.21, PyTorch 2.6.0+cu124, torchvision 0.21.0+cu124, PennyLane 0.42.3, PennyLane Lightning 0.42.0, Pyfhel 3.4.2, dilithium-py 1.4.0, MedMNIST 3.0.2 and NumPy 1.26.4. These are inspected environment versions, not independently recorded per-run historical snapshots.
 
-The research framework includes:
+For a new environment, install the repository dependencies and the additional quantum and notebook packages (the original `requirements.txt` does not list all of them):
 
-- **CKKS:** approximate homomorphic encryption for weighted federated aggregation.
-- **ML-DSA:** digital signatures for authenticated client submissions.
-- **Submission validation:** checks performed before accepted updates are aggregated.
-- **Lightweight trusted coordinator:** validates submissions and performs one encrypted weighted FedAvg operation per accepted round.
+```bash
+python -m pip install -r requirements.txt
+python -m pip install 'pennylane==0.42.3' 'pennylane-lightning==0.42.0' jupyterlab ipykernel scipy
+```
 
-In the lightweight secure HQNN continuation, three seeds were evaluated across two rounds each. The recorded attack-testing results report 30 rejected attack attempts out of 30 and six accepted rounds executed with one encrypted aggregation each.
+Use a mutually compatible PyTorch/torchvision build. Pyfhel can require platform-specific compiler/build dependencies; the commands above are not a guaranteed cross-platform installation recipe. For closest reproducibility, match the inspected environment versions. The PathMNIST-224 data must be locally available or downloaded through MedMNIST; training scripts support `--data-root`.
 
-Plaintext and CKKS evaluation were compared to investigate numerical consistency.
+## 5. Reproduce the analysis without training
 
-### Security Boundaries
+From the project root, using the activated environment:
 
-The lightweight coordinator is trusted to execute its prescribed code. The implementation is a single-process research demonstration and does not establish deployed cryptographic key isolation.
+```bash
+jupyter lab
+```
 
-Valid signatures authenticate submissions; they do not independently prove that an untrusted server included every accepted update exactly once or used the correct aggregation weights.
+Open `notebooks/HQNN224_Final_Scientific_Comparison_Clear_Vector_PDF.ipynb`, select the project Python kernel, verify the project-root path in the notebook, and run the cells. The notebook produces the scientific comparison from saved outputs, including validation learning curves, test macro-F1/accuracy, seed-paired comparisons, Dirichlet class distributions, CKKS fidelity, and cryptographic/communication overhead. The generated report artifacts are in `results/high_resolution/final_hqnn_comparison/`.
 
-The coordinator does not independently recompute encrypted aggregates to verify arbitrary server behavior.
+## 6. Reproduce the experiments from scratch (optional)
 
-ML-DSA is a post-quantum digital signature scheme. Its use does not imply that the CKKS encryption component is post-quantum secure.
+The following commands are for reproducing training, not for viewing the existing report. Use an independent reproduction copy with empty training output/checkpoint locations. Do not remove or overwrite the original experiment results. Run from the repository root with the project environment active.
 
-The `dilithium-py` implementation is used for research prototyping, not production security.
+### 6.1 Plaintext Dirichlet FedAvg
 
-## 5. Security Evaluation Results
+Example single run:
 
-The final lightweight experiment results are organized by seed:
+```bash
+python -u experiments/high_resolution/hqnn224_noniid_fedavg_earlystop.py \
+  --alpha 0.1 --seed 42 --max-rounds 300 --min-rounds 50 \
+  --patience 40 --min-delta 0.001 --local-epochs 2 --batch-size 8
+```
 
-- `results/lightweight/qnn_lightweight_seed42_history.csv`
-- `results/lightweight/qnn_lightweight_seed42_attacks.csv`
-- `results/lightweight/qnn_lightweight_seed123_history.csv`
-- `results/lightweight/qnn_lightweight_seed123_attacks.csv`
-- `results/lightweight/qnn_lightweight_seed2026_history.csv`
-- `results/lightweight/qnn_lightweight_seed2026_attacks.csv`
+For all 25 combinations, run the following loop in the reproduction copy (the provided `tools/run_all_dirichlet.sh` is an alternative when working in its hard-coded `$HOME/medical_fl` location):
 
-The paired continuation experiments recorded approximately 60.00% mean validation accuracy on their configured 200-image validation subset.
+```bash
+for seed in 42 43 44 45 46; do
+  for alpha in 0.1 0.5 1 10 100; do
+    python -u experiments/high_resolution/hqnn224_noniid_fedavg_earlystop.py \
+      --alpha "$alpha" --seed "$seed" --max-rounds 300 --min-rounds 50 \
+      --patience 40 --min-delta 0.001 --local-epochs 2 --batch-size 8 || exit 1
+  done
+done
+```
 
-This result is not directly comparable to accuracy measured on the full official validation split.
+This produces the plaintext histories, summaries, client partitions and best-validation checkpoints.
 
-## 6. Repository Structure
+### 6.2 Secure Dirichlet FedAvg
 
-~text
-pq-medfl-guard/
-├── README.md
-├── config.py
-├── main.py
-├── main_ckks.py
-├── main_secure.py
-├── qnn_lightweight_secure_continuation.py
-├── src/
-│   ├── cnn/
-│   ├── hqnn/
-│   ├── federated/
-│   └── security/
-├── experiments/
-│   ├── comparisons/
-│   ├── evaluation/
-│   ├── five_clients/
-│   └── teacher_training/
-├── notebooks/
-│   ├── 01_HQNN_Results_Round_by_Round.ipynb
-│   └── 02_HQNN_Cryptographic_Execution_Overhead.ipynb
-├── results/
-│   ├── baselines/
-│   ├── single_client/
-│   ├── federated/
-│   ├── teacher_guidance/
-│   └── lightweight/
-├── docs/
-│   └── HQNN_DEPENDENCIES.md
-└── checkpoints/
-~
+Run after the corresponding plaintext partitions exist. Example single run:
 
-Several original Python entry points remain at the repository root to preserve existing imports and experimental workflows. Some directories are organizational placeholders and may not yet contain tracked files.
+```bash
+python -u experiments/high_resolution/hqnn224_secure_dirichlet_earlystop.py \
+  --alpha 0.1 --seed 42 --max-rounds 300 --min-rounds 50 \
+  --patience 40 --min-delta 0.001 --local-epochs 2 --batch-size 8
+```
 
-Model checkpoints are maintained locally and are not included in the Git repository.
+To run the complete secure matrix:
 
-## 7. Analysis Notebooks
+```bash
+python tools/run_secure_dirichlet_batch.py --workers 2 --dry-run
+python tools/run_secure_dirichlet_batch.py --workers 2
+```
 
-**Notebook 1: HQNN Results Round by Round**
+### 6.3 Independent official test evaluation
 
-`notebooks/01_HQNN_Results_Round_by_Round.ipynb`
+The plaintext and secure evaluators use validation-selected checkpoints, not the best test scores. Check the accepted CLI options before running:
 
-Analyzes the final lightweight experiment histories and attack-testing outcomes.
+```bash
+python experiments/high_resolution/eval_native224_dirichlet_test.py --help
+python experiments/high_resolution/eval_native224_secure_dirichlet_test.py --help
+```
 
-**Notebook 2: HQNN Cryptographic Execution Overhead**
+For plaintext, verify checkpoint metadata and then evaluate (add `--download` if the test data are absent):
 
-`notebooks/02_HQNN_Cryptographic_Execution_Overhead.ipynb`
+```bash
+python experiments/high_resolution/eval_native224_dirichlet_test.py --check-only
+python -u experiments/high_resolution/eval_native224_dirichlet_test.py
+```
 
-Examines recorded execution times and cryptographic overhead.
+For secure evaluation, use the secure evaluator and its documented CLI options. Ensure the secure checkpoints and training summaries are available before execution.
 
-Run these notebooks from the repository environment after installing the necessary scientific Python dependencies.
+Expected checkpoint directories:
 
-## 8. Running the Experiments
+```text
+checkpoints/high_resolution/native224_dirichlet_fedavg/
+checkpoints/high_resolution/native224_secure_dirichlet_fedavg/
+```
 
-### Environment
+Each completed training run should have a `best_val_macro_f1.pt` checkpoint in its alpha/seed subdirectory. Model checkpoints (`*.pt`, `*.pth`) are excluded from Git by the original `.gitignore`; they must be retained separately or regenerated for independent-test reevaluation. Saved test metrics remain sufficient for analyzing the recorded experiment outcomes without reevaluating the models.
 
-Experiments were developed in Python and executed in a research computing environment.
+## 7. Final report artifacts and limitations
 
-Dependencies include PyTorch, quantum machine-learning components, MedMNIST, Pyfhel, and ML-DSA-related packages. Exact compatibility depends on the Python environment and system libraries.
+The final comparison output directory contains the report figures, training and independent-test summaries, seed-matched comparisons, additional metrics, and cryptographic overhead measurements. Keep the raw per-run results as well as these generated artifacts for traceability.
 
-On the UiS computing environment, the `pyfhel_build` Conda environment successfully loaded the dependencies needed for the organized experiment scripts.
+The reported matrix contains 3,160 plaintext rounds and 3,053 secure rounds. Reproducing the analysis should use the corrected final secure alpha=10, seed=45 retry rather than the superseded run. Earlier experiments have different resolutions, architectures, and training protocols and are not controlled baselines for the final comparison.
 
-### Original Federated Learning Modes
+All experiments are research simulations. The secure protocol uses a logically keyless coordinator and a trusted verifier in one process. ML-DSA authenticates submissions; it does not prevent an authorized client from signing a malicious update. CKKS aggregation accuracy and omission rejection are measured within the experimental setting, not a proof of arbitrary malicious-server resistance.
 
-~bash
-python main.py
-python main_ckks.py
-python main_secure.py
-~
-
-Additional security demonstrations:
-
-~bash
-PYTHONPATH="$PWD" python tests/test_mldsa.py
-PYTHONPATH="$PWD" python tests/security_tests.py
-python malicious_server_demo.py
-~
-
-The malicious-server demonstration explores server misbehavior; it should not be interpreted as proof that the full system prevents arbitrary malicious-server attacks.
-
-### Compare Single-Client and Five-Client HQNNs
-
-From the project root:
-
-~bash
-PYTHONPATH="$PWD" python \
-  experiments/comparisons/compare_teacher_single_five_qnn.py --help
-~
-
-### Lightweight Secure HQNN Continuation
-
-Inspect the experiment configuration:
-
-~bash
-PYTHONPATH="$PWD" python \
-  qnn_lightweight_secure_continuation.py --help
-~
-
-An example invocation, requiring an existing local checkpoint, is:
-
-~bash
-PYTHONPATH="$PWD" python \
-  qnn_lightweight_secure_continuation.py \
-  --seed 42 \
-  --initial-checkpoint qnn_supervised_warmup_week4_seed42_final.pt \
-  --rounds 2 \
-  --prefix qnn_lightweight_example_seed42
-~
-
-This launches an experiment; it is not a lightweight import test. The reported research results also depend on the original data sampling, training configuration, and initial checkpoints.
-
-See `docs/HQNN_DEPENDENCIES.md` for the current HQNN Python dependency relationships.
-
-## 9. Limitations and Future Work
-
-- HQNN models did not outperform the stronger classical alternatives in the reported comparisons.
-- Experiments were performed on 28 x 28 PathMNIST images.
-- Evaluation budgets and subsets vary across experimental stages.
-- The lightweight coordinator assumes trusted execution.
-- Cryptographic authentication alone does not ensure correct server aggregation.
-- Single-process experiments do not demonstrate distributed production deployment.
-- Larger-resolution images, robustness under heterogeneous client data, stronger verifiable aggregation, and broader runtime profiling remain future research directions.
-
-## 10. Research Status
-
-This repository contains experimental results and research prototypes developed for a master's-level research project.
-
-The work evaluates feasibility, accuracy, reproducibility, and limitations rather than claiming demonstrated quantum advantage or production-ready privacy guarantees.

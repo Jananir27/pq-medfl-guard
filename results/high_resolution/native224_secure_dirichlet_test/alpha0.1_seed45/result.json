@@ -1,0 +1,25 @@
+{
+  "alpha": 0.1,
+  "seed": 45,
+  "test_samples": 7180,
+  "test_accuracy": 0.38593314763231196,
+  "test_macro_f1": 0.3082693000608193,
+  "test_loss": 1.98181929521906,
+  "test_wall_seconds": 59.34222752414644,
+  "best_val_macro_f1": 0.4336806906312532,
+  "generalization_gap_f1": 0.12541139057043388,
+  "best_round": 68,
+  "training_completed_rounds": 108,
+  "stopped_early": true,
+  "checkpoint": "checkpoints/high_resolution/native224_secure_dirichlet_fedavg/alpha0.1_seed45/best_val_macro_f1.pt",
+  "selection": "best validation macro-F1; official test never used for selection",
+  "test_split": "official PathMNIST test",
+  "test_image_size": [
+    224,
+    224
+  ],
+  "architecture": "HQNN224NativePooled",
+  "method": "secure_ckks_mldsa",
+  "secure_aggregation": "CKKS",
+  "signature_scheme": "ML-DSA"
+}
